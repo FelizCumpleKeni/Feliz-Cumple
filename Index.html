@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#03040b">
+<title>Kenya Geraldine | Un pequeño viaje</title>
+
+<!--
+  PÁGINA DE CUMPLEAÑOS
+  Puedes cambiar:
+  1) Los textos dentro de las etiquetas <p>, <h1> y <h2>.
+  2) El nombre "Kenya Geraldine" donde aparezca.
+  3) Las fotografías en los selectores #bg1, #bg2, #bg3 y #bg4.
+  4) Los colores en :root.
+-->
+
+<style>
+:root{
+  --fondo:#03040b;
+  --texto:#f5f2ff;
+  --dorado:#e9d4a2;
+  --suave:#d8d4e4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--fondo)}
+body{
+  margin:0;background:var(--fondo);color:var(--texto);
+  font-family:Georgia,"Times New Roman",serif;overflow-x:hidden
+}
+button{font:inherit;cursor:pointer}
+
+/* FONDOS FOTOGRÁFICOS: cambia las URL por otras imágenes si quieres */
+#space{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--fondo)}
+.space-image{
+  position:absolute;inset:-5%;background-size:cover;background-position:center;
+  opacity:0;transform:scale(1.08);transition:opacity 2s ease;
+  will-change:transform
+}
+.space-image.active{opacity:1;animation:slowDrift 28s ease-in-out infinite alternate}
+#bg1{background-image:linear-gradient(90deg,rgba(2,3,12,.66),rgba(2,3,12,.15)),url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2400&q=90")}
+#bg2{background-image:linear-gradient(90deg,rgba(2,3,12,.58),rgba(2,3,12,.1)),url("https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?auto=format&fit=crop&w=2400&q=90")}
+#bg3{background-image:linear-gradient(90deg,rgba(2,3,12,.5),rgba(2,3,12,.16)),url("https://images.unsplash.com/photo-1614728263952-84ea256f9679?auto=format&fit=crop&w=2400&q=90")}
+#bg4{background-image:linear-gradient(90deg,rgba(2,3,12,.45),rgba(2,3,12,.18)),url("https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=2400&q=90")}
+@keyframes slowDrift{
+  from{transform:scale(1.08) translate3d(0,0,0)}
+  to{transform:scale(1.18) translate3d(-1.2%,1%,0)}
+}
+#grain{
+  position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.12;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E")
+}
+#stars{position:fixed;inset:0;z-index:2;pointer-events:none}
+.star{
+  position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;
+  box-shadow:0 0 7px 1px #d9e4ff;opacity:0;
+  animation:blink var(--d) ease-in-out infinite
+}
+@keyframes blink{0%,100%{opacity:.12}50%{opacity:.85}}
+#flight{
+  position:fixed;inset:0;z-index:8;pointer-events:none;opacity:0;
+  background:radial-gradient(ellipse at center,#fff 0%,#a8baff 2%,#121a3a 22%,#02030a 68%)
+}
+#flight.go{animation:jump 1.8s ease-in-out}
+@keyframes jump{
+  0%{opacity:0;transform:scale(.3)}
+  35%{opacity:1;transform:scale(1.5)}
+  100%{opacity:0;transform:scale(2.6)}
+}
+
+/* ESTRUCTURA Y TEXTOS */
+main{position:relative;z-index:3}
+.scene{
+  min-height:100svh;display:flex;align-items:center;
+  padding:10vh clamp(24px,9vw,140px);position:relative
+}
+.scene:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(0deg,#03040b 0%,transparent 24%,transparent 75%,rgba(3,4,11,.22))
+}
+.content{position:relative;z-index:2;max-width:760px}
+.kicker{
+  font:11px/1.5 Arial,sans-serif;letter-spacing:.34em;
+  text-transform:uppercase;color:var(--dorado);margin-bottom:26px
+}
+h1,h2,p{margin-top:0}
+h1{
+  font-size:clamp(3rem,8.5vw,7.6rem);line-height:.94;
+  letter-spacing:-.055em;font-weight:400;margin-bottom:28px;
+  text-shadow:0 4px 35px #000
+}
+h1 em{font-weight:400;color:#e8d8b8}
+.lead{
+  font-size:clamp(1.05rem,2vw,1.35rem);line-height:1.8;
+  color:#e0deeb;max-width:570px;text-shadow:0 2px 18px #000
+}
+.actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:38px}
+.btn{
+  border:1px solid rgba(232,216,184,.75);background:rgba(8,10,22,.38);
+  backdrop-filter:blur(12px);color:white;padding:15px 23px;border-radius:2px;
+  letter-spacing:.16em;text-transform:uppercase;font:11px Arial,sans-serif;transition:.3s
+}
+.btn:hover{background:rgba(232,216,184,.16);box-shadow:0 0 35px #b7a5d633;transform:translateY(-2px)}
+.hint{font:10px Arial,sans-serif;letter-spacing:.18em;color:#c5c0d1;text-transform:uppercase}
+.center{text-align:center;margin:auto}
+.center .content{margin:auto}
+.center .lead{margin-left:auto;margin-right:auto}
+.scene-title{font-size:clamp(2.3rem,6vw,5rem);max-width:850px}
+.rule{width:70px;height:1px;background:var(--dorado);margin:30px 0}
+.center .rule{margin:30px auto}
+.card{
+  max-width:690px;padding:clamp(26px,5vw,54px);
+  background:linear-gradient(135deg,rgba(8,10,24,.68),rgba(7,9,20,.38));
+  border:1px solid rgba(222,214,242,.24);box-shadow:0 25px 100px #0008;
+  backdrop-filter:blur(16px)
+}
+.card p{font-size:clamp(1rem,1.8vw,1.17rem);line-height:2;color:#e8e4ef;margin-bottom:20px}
+.card .sign{color:var(--dorado);font-style:italic;text-align:right;margin:32px 0 0}
+.final-name{
+  font-size:clamp(3rem,10vw,9rem);letter-spacing:-.06em;line-height:.9;
+  text-shadow:0 0 55px #b4c7ff99,0 8px 40px #000
+}
+.small-note{font:10px Arial,sans-serif;letter-spacing:.22em;color:#c9c5d5;text-transform:uppercase;margin-top:25px}
+.scroll{
+  position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:4;
+  font:9px Arial,sans-serif;letter-spacing:.3em;color:#d5d0df;
+  text-transform:uppercase;white-space:nowrap
+}
+.scroll:after{
+  content:"";display:block;width:1px;height:36px;
+  background:linear-gradient(var(--dorado),transparent);margin:13px auto 0
+}
+#sound{position:fixed;right:22px;bottom:22px;z-index:10}
+#sound button{
+  border:1px solid #ffffff55;background:#080b18aa;color:#fff;
+  padding:11px 15px;font:10px Arial,sans-serif;letter-spacing:.15em;
+  text-transform:uppercase;backdrop-filter:blur(10px)
+}
+.reveal{opacity:0;transform:translateY(35px);transition:opacity 1.2s ease,transform 1.2s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:650px){
+  .scene{padding:12vh 25px 15vh}
+  .scene:after{background:linear-gradient(0deg,#03040b 0%,rgba(3,4,11,.18) 45%,rgba(3,4,11,.28) 100%)}
+  .lead{line-height:1.7}.actions{gap:10px}.btn{padding:14px 17px}
+  #sound{right:12px;bottom:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+
+<body>
+<div id="space" aria-hidden="true">
+  <div class="space-image active" id="bg1"></div>
+  <div class="space-image" id="bg2"></div>
+  <div class="space-image" id="bg3"></div>
+  <div class="space-image" id="bg4"></div>
+</div>
+<div id="grain"></div>
+<div id="stars"></div>
+<div id="flight"></div>
+
+<main>
+  <!-- ESCENA 1: PORTADA. Cambia el texto si quieres. -->
+  <section class="scene" data-bg="1">
+    <div class="content reveal">
+      <div class="kicker">algo diferente para ti</div>
+      <h1>Kenya<br><em>Geraldine.</em></h1>
+      <p class="lead">Quería hacerte algo diferente para tu cumpleaños y para tu 2027.</p>
+      <div class="actions">
+        <button class="btn" id="begin">Continua</button>
+        <span class="hint">Niña Activa el sonido</span>
+      </div>
+    </div>
+    <div class="scroll">Desliza para viajar</div>
+  </section>
+
+  <!-- ESCENA 2: CAMBIA ESTE MENSAJE A TU GUSTO -->
+  <section class="scene center" data-bg="2">
+    <div class="content reveal">
+      <div class="kicker">Un ratito para volar</div>
+      <h2 class="scene-title">Mira todo lo que el mundo tiene preparado para ti.</h2>
+      <div class="rule"></div>
+      <p class="lead">A veces nesecitamos olvidarnos un rato de todo y simplemente disfrutar las cosas bonitas. Hoy quería regalarte darte un momento así.</p>
+    </div>
+    <div class="scroll">Continúa</div>
+  </section>
+
+  <!-- ESCENA 3: DESEO DE CUMPLEAÑOS -->
+  <section class="scene" data-bg="3">
+    <div class="content reveal">
+      <div class="kicker">Por tu 2027 </div>
+      <h2 class="scene-title">Que este año te trate bonito.</h2>
+      <div class="rule"></div>
+      <p class="lead">Espero que te pasen cosas muy buenas y lindas, que cumplas eso que tanto quieres y que tengas cerca a personas que te hagan bien. Y, sobre todo, que disfrutes mucho este año recuerda que para construir un futuro tienes que dejar un pasado.</p>
+    </div>
+    <div class="scroll">Una última parada</div>
+  </section>
+
+  <!-- ESCENA 4: MENSAJE DE AÑO NUEVO. Puedes editar este texto. -->
+  <section class="scene center" data-bg="4">
+    <div class="content reveal">
+      <div class="kicker">Un deseo para lo que viene</div>
+      <div class="card">
+        <h2 class="scene-title" style="font-size:clamp(2rem,5vw,3.5rem);margin-bottom:28px">Feliz Año Nuevo Niña.</h2>
+
+        <p>Te deseo que tengas un bonito Año Nuevo.</p>
+
+        <p>Recuerda que las personas que te quieren desean verte triunfar. Sigue siendo esa niña bondadosa que siempre has sido.</p>
+
+        <p>Espero que las metas que te propusiste para este año se hayan cumplido y que todas las que te plantees para 2027 también se hagan realidad.</p>
+
+        <p class="sign">¡Feliz año por adelantado geni!</p>
+      </div>
+    </div>
+    <div class="scroll">Un último detalle</div>
+  </section>
+
+  <!-- ESCENA 5: CARTA. Este es el texto principal que puedes personalizar. -->
+  <section class="scene center" data-bg="4">
+    <div class="content reveal">
+      <div class="kicker">Antes de terminar el viaje</div>
+      <div class="card">
+        <h2 class="scene-title" style="font-size:clamp(2rem,5vw,3.5rem);margin-bottom:28px">Feliz cumpleaños, Niña.</h2>
+
+        <p>Bueno, no quería dejar pasar tu cumpleaños sin desearte algo bonito. Y en vez de mandarte unmensaje, se me ocurrió dejartelo en tu arbolito.</p>
+
+        <p>Espero que telo hayas pasado muy bien en tu dia especial.espero y te hayab consetido mucho y que tengas un día de esos que da gusto recordar.</p>
+
+        <p>Te deseo de corazón que te vaya bien en todo lo que venga. Que tengas salud, tranquilidad, nuevas experiencias y muchas razones para estar feliz.</p>
+
+        <p>Gracias por los momentos y recuerdos en los que que formas parte de mi vida. Espero que este nuevo año te traiga cosas muy buenas. Cuídate mucho y espero hayas disfrutado tu dia .</p>
+
+        <p class="sign">Con cariño yair .</p>
+      </div>
+
+      <div class="final-name" style="margin-top:55px">Kenya<br>Geraldine</div>
+      <div class="small-note">FELIZ AÑO NUEVO Y FELICES 17 AÑOS.</div>
+    </div>
+  </section>
+</main>
+
+<div id="sound"><button id="soundBtn">♫ Activar sonido</button></div>
+
+<script>
+// ESTRELLAS DEL FONDO
+const starField=document.getElementById('stars');
+for(let i=0;i<150;i++){
+  const s=document.createElement('i');
+  s.className='star';
+  s.style.left=Math.random()*100+'%';
+  s.style.top=Math.random()*100+'%';
+  s.style.setProperty('--d',(2+Math.random()*5)+'s');
+  s.style.animationDelay=(-Math.random()*6)+'s';
+  starField.appendChild(s);
+}
+
+// APARICIÓN SUAVE DE LOS TEXTOS
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting)e.target.classList.add('visible');
+  });
+},{threshold:.18});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// CAMBIO DE FOTOGRAFÍAS SEGÚN LA ESCENA
+const backgrounds=[...document.querySelectorAll('.space-image')];
+const sections=[...document.querySelectorAll('.scene')];
+const bgObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      const n=Number(entry.target.dataset.bg)-1;
+      backgrounds.forEach((bg,i)=>bg.classList.toggle('active',i===n));
+    }
+  });
+},{threshold:.48});
+sections.forEach(s=>bgObserver.observe(s));
+
+// TRANSICIÓN AL COMENZAR
+document.getElementById('begin').addEventListener('click',()=>{
+  const flight=document.getElementById('flight');
+  flight.classList.remove('go');
+  void flight.offsetWidth;
+  flight.classList.add('go');
+  startAmbient();
+  document.getElementById('soundBtn').textContent='♫ Sonido activado';
+  setTimeout(()=>{
+    document.querySelectorAll('.scene')[1].scrollIntoView({behavior:'smooth'});
+  },650);
+});
+
+// SONIDO AMBIENTAL GENERADO POR EL NAVEGADOR
+let ctx=null,master=null,active=false;
+function startAmbient(){
+  if(active){
+    if(ctx&&ctx.state==='suspended')ctx.resume();
+    return;
+  }
+  const AudioContext=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContext)return;
+  ctx=new AudioContext();
+  master=ctx.createGain();
+  master.gain.value=.0001;
+  master.connect(ctx.destination);
+  master.gain.setTargetAtTime(.055,ctx.currentTime,2.5);
+
+  [55,82.41,110,164.81].forEach((f,i)=>{
+    const osc=ctx.createOscillator();
+    const gain=ctx.createGain();
+    const filter=ctx.createBiquadFilter();
+    osc.type=i===0?'sine':'triangle';
+    osc.frequency.value=f;
+    filter.type='lowpass';
+    filter.frequency.value=260+i*100;
+    gain.gain.value=[.34,.16,.09,.035][i];
+    osc.connect(filter);
+    filter.connect(gain);
+    gain.connect(master);
+    osc.start();
+  });
+  active=true;
+}
+document.getElementById('soundBtn').addEventListener('click',()=>{
+  if(!ctx){
+    startAmbient();
+    document.getElementById('soundBtn').textContent='♫ Sonido activado';
+    return;
+  }
+  if(ctx.state==='suspended'){
+    ctx.resume();
+    master.gain.setTargetAtTime(.055,ctx.currentTime,1);
+    document.getElementById('soundBtn').textContent='♫ Sonido activado';
+  }else{
+    master.gain.setTargetAtTime(.0001,ctx.currentTime,1);
+    document.getElementById('soundBtn').textContent='♫ Activar sonido';
+  }
+});
+</script>
+</body>
+</html>
