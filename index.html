@@ -304,7 +304,7 @@ function startAmbient(){
   master=ctx.createGain();
   master.gain.value=.0001;
   master.connect(ctx.destination);
-  master.gain.setTargetAtTime(.055,ctx.currentTime,2.5);
+  master.gain.setTargetAtTime(1.0,ctx.currentTime,2.5);
 
   [55,82.41,110,164.81].forEach((f,i)=>{
     const osc=ctx.createOscillator();
@@ -330,7 +330,7 @@ document.getElementById('soundBtn').addEventListener('click',()=>{
   }
   if(ctx.state==='suspended'){
     ctx.resume();
-    master.gain.setTargetAtTime(.055,ctx.currentTime,1);
+    master.gain.setTargetAtTime(1.0,ctx.currentTime,1);
     document.getElementById('soundBtn').textContent='♫ Sonido activado';
   }else{
     master.gain.setTargetAtTime(.0001,ctx.currentTime,1);
